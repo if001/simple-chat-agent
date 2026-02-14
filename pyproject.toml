@@ -1,0 +1,30 @@
+[project]
+name = "chat-simple"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain>=1.2.0",
+  "langgraph>=1.0.5",
+  "langchain-ollama>=1.0.1",
+  "chromadb>=1.4.0",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.7.4",
+  "langchain-chroma>=1.1.0",
+  "fastapi>=0.128.0",
+  "discord-py>=2.6.4",
+  "firecrawl-py>=4.10.5",
+  "langchain-google-genai>=4.2.0",
+]
+
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
