@@ -8,6 +8,11 @@ from typing import Annotated
 from langchain_core.tools import tool
 from langchain_core.messages import SystemMessage, HumanMessage
 
+from app.agent.llm import LLMProt, get_result_text
+from logging import getLogger
+
+logger = getLogger(__name__)
+
 
 def _sanitize(s: str) -> str:
     s = s.strip()
@@ -15,7 +20,7 @@ def _sanitize(s: str) -> str:
     return s
 
 
-def make_plan_tool(*, llm):
+def make_plan_tool(*, llm: LLMProt):
     @tool
     def prepare_plan_request(
         raw_task: Annotated[
@@ -43,7 +48,7 @@ def make_plan_tool(*, llm):
         - Do NOT include any explanations outside JSON.
         - If raw_task is already clear and short, keep goal close to it.
         """
-        print("call prepare_plan_request")
+        logger.info("call prepare_plan_request")
         raw = _sanitize(raw_task)
         ctx = _sanitize(recent_context)
         tools_s = _sanitize(tools)
@@ -81,7 +86,8 @@ def make_plan_tool(*, llm):
         )
 
         try:
-            out = llm.invoke([sys, human]).content
+            result = llm.small_llm().invoke([sys, human])
+            out = get_result_text(result)
             out = out.strip()
             # Ensure it's JSON; fallback if not parseable
             obj = json.loads(out)
@@ -141,7 +147,7 @@ def make_plan_tool(*, llm):
         - Prefer concrete tool calls with explicit args whenever possible.
         - Keep each step small and testable.
         """
-        print("call plan tool")
+        logger.info("call plan tool")
         goal_s = _sanitize(goal)
         ctx_s = _sanitize(context)
         tools_s = _sanitize(tools)
@@ -169,7 +175,9 @@ def make_plan_tool(*, llm):
         )
 
         try:
-            out = llm.invoke([sys, human]).content.strip()
+            result = llm.small_llm().invoke([sys, human])
+            out = get_result_text(result)
+            out = out.strip()
             obj = json.loads(out)  # validate
             return json.dumps(obj, ensure_ascii=False)
         except Exception:

@@ -3,19 +3,22 @@ import os
 from dotenv import load_dotenv
 
 from app.agent.graph import ReActAgentApp
+from logging import getLogger, basicConfig, INFO
+
+basicConfig(format="%(name)s [%(levelname)s]: %(message)s")
+
+app_logger = getLogger("app")
+app_logger.setLevel(INFO)
+
+logger = getLogger(__name__)
 
 load_dotenv()
-_debug1 = os.getenv("OLLAMA_BASE_URL")
-_debug2 = os.getenv("OLLAMA_MODEL")
-print("load env: base_url: ", _debug1)
-print("load env: model: ", _debug2)
 
 
 def main():
-    convo_dir = os.getenv("CONVO_DIR", "./data/conversations")
-    chroma_dir = os.getenv("CHROMA_DIR", "./data/chroma")
+    app_logger.info("start...")
 
-    app = ReActAgentApp(convo_dir=convo_dir, chroma_dir=chroma_dir)
+    app = ReActAgentApp()
 
     conversation_id = "default"  # 実運用ではUUID等に
     print("ReAct Agent (type 'exit' to quit)")

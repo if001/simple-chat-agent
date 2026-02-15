@@ -2,7 +2,8 @@ from __future__ import annotations
 import json
 import os
 from dataclasses import dataclass
-from datetime import datetime
+import datetime
+
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -36,7 +37,7 @@ class JsonConversationStore:
         turn = {
             "role": role,
             "content": content,
-            "ts": datetime.utcnow().isoformat(),
+            "ts": datetime.datetime.now().isoformat(),
         }
         data["turns"].append(turn)
         path.write_text(
@@ -52,3 +53,13 @@ class JsonConversationStore:
         data = json.loads(path.read_text(encoding="utf-8"))
         turns = data.get("turns", [])
         return turns[-max_turns:]
+
+
+def format_recent_json(turns: List[Dict[str, Any]]) -> str:
+    texts = []
+    for v in turns:
+        _t = datetime.datetime.fromisoformat(v["ts"])
+        str_date = _t.strftime("%Y/%m/%d %H:%M:%S")
+        line = "{} [{}]: {}".format(v["role"], str_date, v["content"])
+        texts.append(line)
+    return "\n".join(texts)

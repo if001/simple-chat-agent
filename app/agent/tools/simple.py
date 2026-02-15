@@ -13,6 +13,30 @@ def get_current_time() -> str:
 
 
 @tool
+def calc_add(num_a: float, num_b: float) -> float:
+    """
+    num_aとnum_bを加算する
+    """
+    return num_a + num_b
+
+
+@tool
+def calc_multiplication(num_a: float, num_b: float) -> float:
+    """
+    num_aとnum_bの積を計算する
+    """
+    return num_a * num_b
+
+
+@tool
+def calc_division(num_a: float, num_b: float) -> float:
+    """
+    num_aとnum_bの割り算を行う
+    """
+    return num_a / num_b
+
+
+@tool
 def simple_calc(expression: str) -> str:
     """
     文字列の四則演算を簡易評価する（例: "12*(3+4)"）

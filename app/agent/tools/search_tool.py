@@ -11,6 +11,11 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from firecrawl import Firecrawl
 from firecrawl.client import Document
 
+from app.agent.llm import LLMProt, get_result_text
+from logging import getLogger
+
+logger = getLogger(__name__)
+
 load_dotenv()
 
 
@@ -29,7 +34,7 @@ def _sanitize_search(s: str) -> str:
     return s
 
 
-def make_search_tools(*, llm):
+def make_search_tools(*, llm: LLMProt):
     api_key = os.getenv("FIRECRAWL_API", "")
     base_url = os.getenv("FIRECRAWL_BASE_URL", "")
     client = Firecrawl(api_key=api_key, api_url=base_url)
@@ -83,7 +88,8 @@ def make_search_tools(*, llm):
         )
 
         try:
-            out = llm.invoke([sys, human]).content
+            result = llm.small_llm().invoke([sys, human])
+            out = get_result_text(result)
         except Exception:
             # Fallback to sanitized raw text
             out = raw_text_s

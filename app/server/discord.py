@@ -53,10 +53,8 @@ intents.messages = True
 class AIChatBot(discord.Client):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        convo_dir = os.getenv("CONVO_DIR", "./data/conversations")
-        chroma_dir = os.getenv("CHROMA_DIR", "./data/chroma")
 
-        self.app = ReActAgentApp(convo_dir=convo_dir, chroma_dir=chroma_dir)
+        self.app = ReActAgentApp()
         self.conversation_id = "default"
         print("prepare done...")
 

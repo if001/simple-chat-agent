@@ -21,10 +21,6 @@ from server.schema import (
 from dotenv import load_dotenv
 
 load_dotenv()
-_debug1 = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-_debug2 = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
-print("load env: base_url: ", _debug1)
-print("load env: model: ", _debug2)
 
 app = FastAPI(title="Ollama-Compatible /api/chat Server", version="0.1.0")
 app.add_middleware(
